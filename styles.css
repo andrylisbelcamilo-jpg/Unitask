@@ -1,0 +1,550 @@
+/* UniTask — Tema lavanda y violeta */
+
+:root {
+    --primary-color: #7C3AED;
+    --primary-hover: #6D28D9;
+    --secondary-color: #A78BFA;
+    --accent-color: #F9A8D4;
+    --background-color: #F5F3FF;
+    --card-color: #FFFFFF;
+    --soft-lilac: #EDE5FF;
+    --text-color: #35245A;
+    --text-secondary: #8B83A5;
+    --border-color: #E9DFFF;
+    --input-border: #DDD3F2;
+    --success-bg: #E8F7ED;
+    --success-text: #18743B;
+    --success-border: #B9E7C8;
+    --danger-bg: #FFF0F3;
+    --danger-text: #B93855;
+    --shadow-soft: 0 8px 28px rgba(89, 55, 145, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    background: var(--background-color);
+    color: var(--text-color);
+}
+
+/* Barra superior y logo */
+.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 8%;
+    background: var(--card-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    color: var(--primary-color);
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--secondary-color);
+}
+
+.student-label,
+.student-email {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.student-email {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Contenido principal */
+.container {
+    width: min(100% - 32px, 900px);
+    min-width: 0;
+    margin: 40px auto;
+}
+
+.welcome {
+    padding: 30px 0;
+}
+
+.eyebrow {
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    max-width: 650px;
+    margin: 12px 0;
+    font-size: clamp(28px, 5vw, 40px);
+}
+
+h2 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.subtitle,
+.section-heading p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+/* Botones */
+button {
+    min-height: 42px;
+    font: inherit;
+    overflow-wrap: anywhere;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.primary-btn {
+    margin-top: 14px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 12px;
+    background: var(--primary-color);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.primary-btn:hover {
+    background: var(--primary-hover);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 3px;
+}
+
+.close-btn {
+    padding: 9px 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--soft-lilac);
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+/* Estadísticas y paneles */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 15px 0 25px;
+}
+
+.stat-card,
+.panel {
+    padding: 22px;
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.stat-card strong {
+    color: var(--primary-color);
+    font-size: 30px;
+}
+
+.panel {
+    margin-bottom: 24px;
+}
+
+/* Formularios */
+label {
+    display: block;
+    margin: 16px 0 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 9px;
+    background: var(--card-color);
+    color: var(--text-color);
+    font: inherit;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Estado vacío */
+.empty-state {
+    padding: 35px 10px;
+    text-align: center;
+}
+
+.empty-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--soft-lilac);
+    color: var(--primary-color);
+    font-size: 24px;
+}
+
+.empty-state h3 {
+    margin-bottom: 8px;
+}
+
+.empty-state p,
+.form-message {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Lista y tarjetas de tareas */
+.task-list {
+    display: grid;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.task-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--card-color);
+    overflow-wrap: anywhere;
+}
+
+.task-card.completed {
+    background: #FAF8FF;
+}
+
+.task-card.completed .task-title {
+    color: var(--text-secondary);
+    text-decoration: line-through;
+}
+
+.task-title {
+    margin: 0 0 10px;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.task-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.priority-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--soft-lilac);
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.priority-badge.high {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+.priority-badge.low {
+    background: #E8F8EE;
+    color: #237545;
+}
+
+.task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.task-actions button {
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 9px;
+    background: var(--card-color);
+    color: var(--primary-color);
+    font-weight: bold;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.task-actions button:hover {
+    background: var(--soft-lilac);
+}
+
+.task-actions .delete-btn {
+    color: var(--danger-text);
+}
+
+/* Inicio de sesión y registro */
+.auth-section {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 420px;
+    margin: 32px auto;
+    padding: 25px;
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+}
+
+.auth-section h2 {
+    color: var(--primary-color);
+    text-align: center;
+    line-height: 1.3;
+}
+
+.auth-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-section input {
+    padding: 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 9px;
+}
+
+.auth-section button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary-color);
+    color: #FFFFFF;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-section button:hover {
+    background: var(--primary-hover);
+}
+
+.auth-section p {
+    line-height: 1.6;
+}
+
+#googleLoginBtn {
+    margin-top: 10px;
+}
+
+#authMessage {
+    color: #B91C1C;
+}
+
+/* Cerrar sesión */
+.topbar #logoutBtn {
+    padding: 10px 14px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background: var(--card-color);
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+/* Mensajes y notificaciones */
+#taskStatusMessage {
+    margin: 14px 0;
+    padding: 12px 16px;
+    border: 1px solid var(--success-border);
+    border-radius: 9px;
+    background: var(--success-bg);
+    color: var(--success-text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+#taskStatusMessage:empty {
+    display: none;
+}
+
+/* Pie de página */
+footer {
+    padding: 20px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Diseño adaptable para tabletas y celulares */
+@media (max-width: 600px) {
+    .topbar {
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .student-label {
+        max-width: 100%;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .topbar #logoutBtn {
+        width: 100%;
+    }
+
+    .container {
+        width: calc(100% - 24px);
+        margin: 20px auto;
+    }
+
+    .welcome {
+        padding: 20px 0;
+    }
+
+    h1 {
+        font-size: clamp(26px, 7vw, 34px);
+    }
+
+    .stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .section-heading {
+        flex-wrap: wrap;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .form-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .auth-section {
+        margin: 20px auto;
+        padding: 22px 18px;
+    }
+
+    .welcome .primary-btn {
+        width: 100%;
+    }
+
+    .task-card {
+        padding: 15px;
+    }
+
+    .task-actions {
+        gap: 8px;
+    }
+
+    .task-actions button {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    footer {
+        padding: 20px 12px;
+    }
+}
+
+/* Ajustes para celulares muy estrechos */
+@media (max-width: 360px) {
+    .topbar {
+        flex-direction: column;
+    }
+
+    .auth-section {
+        padding: 18px 14px;
+    }
+
+    .stat-card strong {
+        font-size: 26px;
+    }
+
+    .task-actions {
+        flex-direction: column;
+    }
+
+    .task-actions button {
+        width: 100%;
+    }
+}
